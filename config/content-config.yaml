@@ -1,0 +1,74 @@
+# Partner Server Content Config
+# 컨텐츠 관련 설정 (환경 무관)
+
+# 비즈니스 제한
+business:
+  max_stores_per_user: 3       # 사용자당 최대 스토어 수
+  max_products_per_store: 500  # 스토어당 최대 상품 수 (전체 로드, 클라이언트 정렬)
+
+# 상품/가격 제한
+product:
+  price:
+    min: 1.00      # 최소 가격 USD
+    max: 3000.00   # 최대 가격 USD
+  stock:
+    unlimited: -1  # 무제한 재고를 나타내는 값
+
+# 이미지 업로드 설정
+image:
+  # 공통 설정
+  max_upload_size_mb: 10
+  allowed_content_types:
+    - image/jpeg
+    - image/png
+    - image/gif
+
+  # 이미지 타입별 규격
+  specs:
+    product_main:
+      max_count: 3
+      width: 1024            # 고정 너비 (4:5 비율)
+      height: 1280           # 고정 높이 (4:5 비율)
+      max_file_size_mb: 5
+    product_detail:
+      max_count: 5
+      max_width: 1024        # 최대 너비
+      max_height: 8192       # 최대 높이
+      max_file_size_mb: 10
+      gif_max_file_size_mb: 25  # GIF는 애니메이션으로 2배 허용
+    store_logo:
+      max_count: 1
+      width: 512             # 고정 너비 (1:1 비율)
+      height: 512            # 고정 높이 (1:1 비율)
+      max_file_size_mb: 2
+
+# 필드 길이 제한 (해킹 방지)
+limits:
+  store:
+    name:
+      min: 2
+      max: 20
+    description:
+      max: 300
+    category:
+      max: 20
+  product:
+    name:
+      min: 3
+      max: 20
+    description:
+      max: 500
+    tag:
+      max: 20
+    main_image_urls:
+      max: 3   # 상품 메인 이미지 최대 개수
+    detail_urls:
+      max: 5   # 상세 이미지 최대 개수
+  url:
+    max: 500
+  address:
+    evm:
+      length: 42
+    svm:
+      min: 32
+      max: 44

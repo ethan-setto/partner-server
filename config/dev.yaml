@@ -1,0 +1,47 @@
+# Partner Server 설정 - Dev 환경
+# APP_ENV=dev 일 때 로드됨
+
+server:
+  http_port: 8080
+
+# AWS 설정
+aws:
+  region: ap-southeast-1
+  # dynamodb_endpoint: (기본 AWS 사용)
+  # secrets_manager_endpoint: (기본 AWS 사용)
+
+# DynamoDB 테이블
+database:
+  table_prefix: partner-
+
+# 외부 서비스 (Dev: 같은 머신 내부 통신)
+services:
+  wallet_grpc_addr: localhost:50051  # gRPC (no TLS)
+  wallet_http_url: http://localhost:50052  # JWKS HTTP
+  wallet_issuer: http://localhost:50051  # Wallet JWT issuer
+
+# 이미지/CDN
+storage:
+  s3_bucket: setto-partner-images-dev
+  cdn_domain: cdn.dev.setto.com
+
+# 인증 설정
+auth:
+  firebase_project_id: setto-app-dev
+  issuer: https://dev.partner.setto.com
+  access_token_duration: 15m
+  refresh_token_duration: 168h  # 7일
+
+# CORS 설정 (Security: Fail-Close)
+# 모든 환경에서 allowed_origins 명시 필수 (wildcard '*' 금지)
+cors:
+  allowed_origins:
+    - https://dev.partner.setto.com
+    - https://dev.pay.setto.com
+
+# Cookie 설정 (Dev: httpOnly 쿠키 사용)
+# SECURITY: XSS 방어를 위해 httpOnly 쿠키로 토큰 저장
+cookie:
+  domain: ".dev.setto.com"  # 서브도메인 공유
+  secure: true               # HTTPS 전용
+  same_site: "Lax"           # CSRF 기본 방어 + 일반 네비게이션 허용

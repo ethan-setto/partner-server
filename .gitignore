@@ -1,0 +1,6 @@
+# Binaries
+partner-server
+__debug_bin*
+
+# Secrets
+internal/localseed/secrets/

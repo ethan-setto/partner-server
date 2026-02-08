@@ -1,0 +1,69 @@
+# Partner Server Rate Limiting 설정
+# 환경에 관계없이 동일하게 적용
+
+enabled: true
+
+# 기본 제한 (룰에 매칭되지 않는 모든 엔드포인트)
+default:
+  requests_per_window: 100
+  window: 1m
+  burst: 20
+  by: ip
+
+# 경로별 제한 규칙 (순서대로 매칭, 첫 번째 매칭 적용)
+rules:
+  # Auth - Login (strict, brute force 방지)
+  - path: "/api/auth/login"
+    match_type: exact
+    requests_per_window: 5
+    window: 1m
+    burst: 2
+    by: ip
+
+  # Auth - Token refresh
+  - path: "/api/auth/refresh"
+    match_type: exact
+    requests_per_window: 10
+    window: 1m
+    burst: 3
+    by: ip
+
+  # Auth - Logout (prefix로 logout, logout-all 포함)
+  - path: "/api/auth/logout"
+    match_type: prefix
+    requests_per_window: 10
+    window: 1m
+    burst: 2
+    by: ip
+
+  # Auth - Link wallet
+  - path: "/api/auth/link-wallet"
+    match_type: exact
+    requests_per_window: 5
+    window: 1m
+    burst: 2
+    by: ip
+
+  # Store 쓰기 작업
+  - path: "/api/stores"
+    match_type: exact
+    requests_per_window: 20
+    window: 1m
+    burst: 5
+    by: ip
+
+  # Product 쓰기 작업
+  - path: "/api/products"
+    match_type: exact
+    requests_per_window: 20
+    window: 1m
+    burst: 5
+    by: ip
+
+# 신뢰할 수 있는 프록시 IP/CIDR
+# X-Forwarded-For에서 실제 클라이언트 IP 추출 시 사용
+trusted_proxies:
+  - "127.0.0.1"
+  - "10.0.0.0/8"      # AWS VPC
+  - "172.16.0.0/12"   # Docker
+  - "192.168.0.0/16"  # Private networks

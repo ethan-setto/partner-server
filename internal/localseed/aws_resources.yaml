@@ -1,0 +1,13 @@
+# ============================================================================
+# Partner Server - AWS 리소스 설정
+# ============================================================================
+# 이 파일을 보고 Dev/Staging/Prod 환경에서 AWS 콘솔로 직접 생성하세요.
+# Local 환경에서는 init-localstack.sh가 자동 생성합니다.
+# ============================================================================
+
+secrets_manager:
+  # Partner API Key (Wallet Server 호출용)
+  - name: partner/partner-key
+    description: Wallet Server 호출 시 X-API-Key 헤더로 사용
+    format: sk_partner.xxxxxxxxxxxxxxxxxxxxxxxx
+    note: wallet/partner-key와 동일한 값 사용
